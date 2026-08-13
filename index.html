@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>宏观研究团队观点雷达（本地复刻）</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="masthead">
+    <div class="masthead-inner">
+      <div class="eyebrow">MACRO RESEARCH SIGNALS</div>
+      <h1>宏观研究团队观点雷达</h1>
+      <p class="subtitle">逐篇提炼结论、逻辑与展望，横向比较团队分歧，纵向追踪研究框架的延续与变化。</p>
+      <div class="stats" id="stats" aria-label="数据概况"></div>
+    </div>
+  </header>
+
+  <main>
+    <section class="controls" aria-label="观点筛选">
+      <div class="tabs" role="tablist" aria-label="浏览方式">
+        <button class="tab" role="tab" aria-selected="true" data-view="overview">总览</button>
+        <button class="tab" role="tab" aria-selected="false" data-view="team">按团队</button>
+        <button class="tab" role="tab" aria-selected="false" data-view="category">按栏目</button>
+        <button class="tab" role="tab" aria-selected="false" data-view="all">全部文章</button>
+      </div>
+      <div class="filters">
+        <div class="field team-control" hidden>
+          <label for="team-select">研究团队</label>
+          <select id="team-select"></select>
+        </div>
+        <div class="field category-control" hidden>
+          <label for="category-select">一级栏目</label>
+          <select id="category-select"></select>
+        </div>
+        <div class="field category-control" hidden>
+          <label for="subcategory-select">细分栏目</label>
+          <select id="subcategory-select"></select>
+        </div>
+        <div class="field search article-control" hidden>
+          <label for="search-input">检索当前视图</label>
+          <input id="search-input" type="search" placeholder="标题、团队或标签">
+        </div>
+      </div>
+    </section>
+
+    <div id="warning"></div>
+    <section id="overview" aria-live="polite"></section>
+    <section id="scope" class="scope" aria-live="polite"></section>
+
+    <section id="article-section">
+      <div class="article-heading">
+        <div>
+          <h2>文章观点</h2>
+          <p id="article-caption">按发布时间从新到旧排列</p>
+        </div>
+        <span class="count-pill" id="article-count">0 篇</span>
+      </div>
+      <div id="articles" class="articles"></div>
+    </section>
+  </main>
+
+  <footer>本地复刻版 · 数据为原站快照，仅供学习页面结构使用，不代表实时观点。</footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
