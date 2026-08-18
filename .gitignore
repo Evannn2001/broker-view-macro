@@ -1,0 +1,10 @@
+# Local skills and credentials
+.agents/
+
+# Generated AlphaPai exports
+data/alphapai_articles_since_*.json
+data/alphapai_articles_since_*.partial.json
+
+# Python caches
+__pycache__/
+*.pyc

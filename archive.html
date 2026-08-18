@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>4 月以来宏观团队文章归档</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="masthead archive-masthead">
+    <div class="masthead-inner">
+      <div class="eyebrow">MACRO RESEARCH ARCHIVE</div>
+      <h1>4 月以来文章归档</h1>
+      <p class="subtitle">按项目既有团队、栏目和结构化摘要展示；当前可验证数据截止 2026-08-12。</p>
+      <p class="masthead-link"><a href="index.html">← 返回观点雷达</a></p>
+      <div class="stats" id="archive-stats" aria-label="归档概况"></div>
+    </div>
+  </header>
+
+  <main>
+    <section class="archive-notice" role="status">
+      <strong>数据状态</strong>
+      <span>Alpha 派已验证连接与目标账号，但全量分页时账户返回“扣减失败”。本页暂用项目中已有的结构化文章，不把未完成抓取标为全量。</span>
+    </section>
+
+    <section class="controls archive-controls" aria-label="文章筛选">
+      <div class="filters archive-filters">
+        <div class="field">
+          <label for="archive-team">研究团队</label>
+          <select id="archive-team"><option value="">全部团队</option></select>
+        </div>
+        <div class="field">
+          <label for="archive-category">一级栏目</label>
+          <select id="archive-category"><option value="">全部栏目</option></select>
+        </div>
+        <div class="field search">
+          <label for="archive-search">检索文章</label>
+          <input id="archive-search" type="search" placeholder="标题、团队、公众号或标签">
+        </div>
+      </div>
+    </section>
+
+    <section id="archive-warning"></section>
+    <section id="article-section">
+      <div class="article-heading">
+        <div>
+          <h2>文章列表</h2>
+          <p id="archive-caption">2026-04-01 起，按发布时间从新到旧排列</p>
+        </div>
+        <span class="count-pill" id="archive-count">0 篇</span>
+      </div>
+      <div id="archive-articles" class="articles"></div>
+      <button id="archive-more" class="load-more" type="button" hidden>继续加载</button>
+    </section>
+  </main>
+
+  <footer>Alpha 派刷新脚本：scripts/fetch_alphapai_articles.py · 当前页面使用已验证的项目快照</footer>
+  <script src="archive.js"></script>
+</body>
+</html>

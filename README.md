@@ -16,6 +16,36 @@ python3 -m http.server 8731
 
 然后浏览器打开 `http://127.0.0.1:8731/`。
 
+## 4 月以来文章归档
+
+打开 `http://127.0.0.1:8731/archive.html` 可按团队、栏目和关键词浏览 2026-04-01 以来的文章。
+当前页面复用 `data/snapshot.json` 中已有的结构化分析，实际可用范围为 2026-04-13 至
+2026-08-12，共 724 篇、23 个团队、20 个公众号。
+
+不启动服务器时，可直接双击 `macro-articles-since-april-offline.html`。该文件内嵌 CSS、
+JavaScript 和文章数据，加载页面时不会发起网络请求。重新生成命令：
+
+```bash
+python scripts/build_standalone_archive.py
+```
+
+完整观点汇总（总览、宏观数据、观点矩阵、团队/栏目导读和文章）也提供离线单文件：
+`macro-viewpoint-summary-offline.html`。重新生成命令：
+
+```bash
+python scripts/build_standalone_dashboard.py
+```
+
+项目内提供 Alpha 派全量抓取脚本：
+
+```bash
+python scripts/fetch_alphapai_articles.py --start 2026-04-01 --end 2026-08-14
+```
+
+脚本严格使用 `social article-list`、保持 `excludeContent=false`、读取全部分页并按
+`accountName` 精确核对来源；每完成一个公众号会写入断点文件。Alpha 派 API Key 仅保存在
+本地 `.agents/alphapai-research/config.json`，整个 `.agents/` 目录已被 `.gitignore` 排除。
+
 ## 文件结构
 
 原站是一个 1.6MB 的单文件（HTML + 内嵌 950KB JSON + 460 行 JS 全挤在一起）。这里拆成了四块，方便对照学习：
