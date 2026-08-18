@@ -55,6 +55,12 @@
     .eyebrow { color: #d5c6a9; font-size: 12px; letter-spacing: .18em; font-weight: 700; }
     h1 { margin: 8px 0 6px; font-family: Georgia, "Songti SC", serif; font-size: clamp(30px, 4vw, 52px); line-height: 1.15; }
     .subtitle { max-width: 690px; margin: 0; color: #cad3dc; font-size: 15px; }
+    .masthead-link { margin: 16px 0 0; }
+    .masthead-link a { color: #f2dcc1; text-underline-offset: 4px; }
+    .offline-pill {
+      display: inline-block; padding: 4px 10px; color: #15283d; background: #f2dcc1;
+      border-radius: 999px; font-size: 12px; font-weight: 700; letter-spacing: .05em;
+    }
 
     .stats { display: flex; flex-wrap: wrap; gap: 22px; margin-top: 28px; }
     .stat { min-width: 112px; padding-left: 13px; border-left: 2px solid rgba(213,198,169,.5); }
@@ -62,6 +68,26 @@
     .stat span { color: #b9c4cf; font-size: 12px; }
 
     main { padding: 26px 0 64px; }
+    .archive-notice {
+      display: flex; gap: 12px; align-items: baseline; margin-bottom: 18px; padding: 14px 18px;
+      color: #69432f; background: #fbecdf; border: 1px solid #e8c9ae; border-radius: 12px;
+    }
+    .archive-notice strong { flex: 0 0 auto; }
+    .archive-controls { grid-template-columns: 1fr; }
+    .archive-filters { display: grid; grid-template-columns: minmax(180px, .7fr) minmax(180px, .7fr) minmax(260px, 1.6fr); gap: 12px; }
+    .article-topline, .article-source { color: var(--muted); font-size: 12px; }
+    .article-topline { display: flex; justify-content: space-between; gap: 16px; }
+    .article-source { margin-top: 14px; }
+    .claim-row { margin-top: 14px; }
+    .load-more {
+      display: block; width: min(360px, 100%); margin: 28px auto 0; padding: 11px 18px;
+      color: var(--ink); background: var(--panel); border: 1px solid var(--line); border-radius: 999px;
+    }
+    .load-more:hover { border-color: var(--accent); color: var(--accent); }
+    @media (max-width: 760px) {
+      .archive-filters { grid-template-columns: 1fr; }
+      .archive-notice { align-items: flex-start; flex-direction: column; gap: 4px; }
+    }
     .controls {
       position: sticky;
       top: 10px;
